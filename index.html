@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="description" content="An animated, responsive Christmas website with flying sleigh, drifting clouds and falling snow.">
+
+   <!--=============== FAVICON ===============-->
+   <link rel="shortcut icon" href="assets/img/favicon.png" type="image/png">
+
+   <!--=============== REMIXICONS ===============-->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.css">
+
+   <!--=============== CSS ===============-->
+   <link rel="stylesheet" href="assets/css/styles.css">
+
+   <title>Responsive christmas website - Bedimcode</title>
+</head>
+<body>
+   <!--==================== HEADER ====================-->
+   <header class="header" id="header">
+      <nav class="nav container">
+         <a href="#home" class="nav__logo">Christmas</a>
+
+         <div class="nav__menu" id="nav-menu">
+            <ul class="nav__list">
+               <li><a href="#home" class="nav__link active-link">Home</a></li>
+               <li><a href="#about" class="nav__link">About</a></li>
+               <li><a href="#gifts" class="nav__link">Gifts</a></li>
+               <li><a href="#share" class="nav__link">Share</a></li>
+               <li><a href="#contact" class="nav__link">Contact</a></li>
+            </ul>
+
+            <!-- Close button -->
+            <button class="nav__close" id="nav-close" aria-label="Close menu">
+               <i class="ri-close-large-line"></i>
+            </button>
+         </div>
+
+         <!-- Toggle button -->
+         <button class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">
+            <i class="ri-menu-line"></i>
+         </button>
+      </nav>
+   </header>
+
+   <!--==================== MAIN ====================-->
+   <main class="main">
+      <!--==================== HOME ====================-->
+      <section class="home" id="home">
+         <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+         <div class="home__images" aria-hidden="true">
+            <img src="assets/img/img-bg.svg" alt="" class="home__img">
+            <img src="assets/img/img-1.svg" alt="" class="home__img">
+            <img src="assets/img/img-2.svg" alt="" class="home__img">
+            <img src="assets/img/img-3.svg" alt="" class="home__img">
+            <img src="assets/img/img-4.svg" alt="" class="home__img">
+            <img src="assets/img/img-5.svg" alt="" class="home__img">
+            <img src="assets/img/img-6.svg" alt="" class="home__img">
+            <img src="assets/img/img-7.svg" alt="" class="home__img">
+            <img src="assets/img/img-8.svg" alt="" class="home__img">
+            <img src="assets/img/img-9.svg" alt="" class="home__img">
+            <img src="assets/img/img-10.svg" alt="" class="home__img">
+            <img src="assets/img/img-11.svg" alt="" class="home__img">
+            <img src="assets/img/img-12.svg" alt="" class="home__img">
+            <img src="assets/img/img-13.svg" alt="" class="home__img">
+            <img src="assets/img/img-14.svg" alt="" class="home__img">
+            <img src="assets/img/img-15.svg" alt="" class="home__img">
+            <img src="assets/img/img-16.svg" alt="" class="home__img">
+
+            <!-- Animated clouds -->
+            <img src="assets/img/cloud-1.svg" alt="" class="home__cloud-1">
+            <img src="assets/img/cloud-2.svg" alt="" class="home__cloud-2">
+
+            <!-- Animated sled -->
+            <img src="assets/img/sled.svg" alt="" class="home__sled">
+         </div>
+
+         <div class="home__container container">
+            <h1 class="home__title">Merry <br> Christmas</h1>
+         </div>
+      </section>
+
+      <!--==================== ABOUT ====================-->
+      <section class="section section--snow" id="about">
+         <div class="container section__container">
+            <h2 class="section__title">About Christmas</h2>
+            <p class="section__text">
+               Christmas is a season of warmth, light and togetherness. Houses glow,
+               trees sparkle, and for one night the sleigh crosses the sky
+               carrying joy to every corner of the world.
+            </p>
+            <ul class="about__facts">
+               <li class="about__fact"><i class="ri-gift-2-line"></i><span>Gifts</span></li>
+               <li class="about__fact"><i class="ri-snowy-line"></i><span>Snow</span></li>
+               <li class="about__fact"><i class="ri-star-smile-line"></i><span>Magic</span></li>
+               <li class="about__fact"><i class="ri-home-heart-line"></i><span>Family</span></li>
+            </ul>
+         </div>
+      </section>
+
+      <!--==================== GIFTS ====================-->
+      <section class="section section--red" id="gifts">
+         <div class="container section__container">
+            <h2 class="section__title">Gift Ideas</h2>
+            <p class="section__text">Tap a card to mark a gift as wrapped.</p>
+            <div class="gifts__grid">
+               <button class="gift" type="button" aria-pressed="false">
+                  <i class="ri-book-open-line"></i>
+                  <h3>A good book</h3>
+                  <span class="gift__status">Not wrapped</span>
+               </button>
+               <button class="gift" type="button" aria-pressed="false">
+                  <i class="ri-headphone-line"></i>
+                  <h3>Headphones</h3>
+                  <span class="gift__status">Not wrapped</span>
+               </button>
+               <button class="gift" type="button" aria-pressed="false">
+                  <i class="ri-cake-3-line"></i>
+                  <h3>Cookie box</h3>
+                  <span class="gift__status">Not wrapped</span>
+               </button>
+               <button class="gift" type="button" aria-pressed="false">
+                  <i class="ri-t-shirt-line"></i>
+                  <h3>Warm sweater</h3>
+                  <span class="gift__status">Not wrapped</span>
+               </button>
+            </div>
+         </div>
+      </section>
+
+      <!--==================== SHARE ====================-->
+      <section class="section section--snow" id="share">
+         <div class="container section__container">
+            <h2 class="section__title">Share the Joy</h2>
+            <p class="section__text">Send this page to someone who needs a little Christmas cheer.</p>
+            <div class="share__buttons">
+               <button class="button" type="button" id="share-native"><i class="ri-share-line"></i> Share</button>
+               <button class="button button--outline" type="button" id="share-copy"><i class="ri-links-line"></i> <span>Copy link</span></button>
+            </div>
+         </div>
+      </section>
+
+      <!--==================== CONTACT ====================-->
+      <section class="section section--red" id="contact">
+         <div class="container section__container">
+            <h2 class="section__title">Write to Santa</h2>
+            <p class="section__text">Tell Santa what you wish for. This opens your email app.</p>
+            <article class="letter" id="letter" aria-label="A sample letter to Santa">
+               <h3 class="letter__title">The Sweet Letter</h3>
+               <p class="letter__from">From: <span id="letter-from">Your Name</span></p>
+               <p class="letter__body" id="letter-body" data-text="Dear Santa, I hope the North Pole is snowy and the reindeer are well rested. This year I did my best to be kind, to share my cookies and to say thank you. All I wish for is a little magic, a lot of laughter and everyone I love together by the fire. Merry Christmas! With love.">Dear Santa, I hope the North Pole is snowy and the reindeer are well rested. This year I did my best to be kind, to share my cookies and to say thank you. All I wish for is a little magic, a lot of laughter and everyone I love together by the fire. Merry Christmas! With love.</p>
+               <button type="button" class="letter__replay" id="letter-replay"><i class="ri-restart-line"></i> Replay</button>
+            </article>
+
+            <form class="contact__form" id="contact-form">
+               <input type="text" name="name" class="contact__input" placeholder="Your name" required>
+               <textarea name="message" class="contact__input" rows="4" placeholder="Dear Santa..." required></textarea>
+               <button type="submit" class="button"><i class="ri-send-plane-line"></i> Send letter</button>
+            </form>
+         </div>
+      </section>
+   </main>
+
+   <!--==================== FOOTER ====================-->
+   <footer class="footer">
+      <p>&copy; <span id="year">2026</span> Christmas &middot; Happy holidays!</p>
+   </footer>
+
+   <!--=============== GSAP JS ===============-->
+   <script src="assets/js/gsap.min.js"></script>
+
+   <!--=============== SNOW JS ===============-->
+   <script src="assets/js/snow.js"></script>
+
+   <!--=============== MAIN JS ===============-->
+   <script src="assets/js/main.js"></script>
+</body>
+</html>
