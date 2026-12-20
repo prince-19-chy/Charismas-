@@ -500,6 +500,406 @@ img {
   color: var(--first-color);
 }
 
+/*=============== WISH (animated Santa) ===============*/
+.section--wish {
+  background: radial-gradient(circle at 50% 15%, hsl(1, 85%, 30%), hsl(1, 95%, 11%) 70%);
+}
+
+.wish__stage {
+  position: relative;
+  height: 21rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  background: radial-gradient(circle at 50% 45%, hsl(1, 90%, 26%), hsl(1, 100%, 8%) 75%);
+  box-shadow: inset 0 0 0 2px hsla(45, 100%, 70%, .18);
+}
+
+.wish__stage::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at 50% 50%, hsla(45, 100%, 70%, .22), transparent 45%);
+  pointer-events: none;
+}
+
+.wish__stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, hsla(45, 100%, 85%, .95), hsla(20, 100%, 60%, .4) 45%, transparent 75%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Twinkling stars */
+.wish__stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wish__star {
+  position: absolute;
+  color: hsl(45, 100%, 72%);
+  font-size: 1.1rem;
+  opacity: .65;
+  animation: star-twinkle 2.4s ease-in-out infinite;
+}
+
+.wish__star--1 { top: 10%; left: 12%; }
+.wish__star--2 { top: 20%; right: 14%; font-size: 1.5rem; animation-delay: -.6s; }
+.wish__star--3 { top: 44%; left: 7%; font-size: .8rem; animation-delay: -1.2s; }
+.wish__star--4 { top: 8%; left: 46%; font-size: .9rem; animation-delay: -1.7s; }
+.wish__star--5 { top: 52%; right: 8%; font-size: 1rem; animation-delay: -.3s; }
+.wish__star--6 { top: 30%; left: 24%; font-size: 1.3rem; animation-delay: -2s; }
+
+@keyframes star-twinkle {
+  0%, 100% { transform: scale(1); opacity: .5; }
+  50% { transform: scale(1.35); opacity: 1; }
+}
+
+/* Golden rays behind Santa (Ultra Power) */
+.wish__aura {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34rem;
+  height: 34rem;
+  margin: -17rem 0 0 -17rem;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, hsla(45, 100%, 68%, .4) 0 7deg, transparent 7deg 22deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Burst particles (made by JS) */
+.wish__burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.wish__spark {
+  position: absolute;
+  width: .6rem;
+  height: .6rem;
+  border-radius: 50%;
+  background: hsl(45, 100%, 68%);
+  animation: spark-fly 1s ease-out forwards;
+}
+
+.wish__spark--star {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: hsl(45, 100%, 72%);
+  font-size: 1.1rem;
+}
+
+@keyframes spark-fly {
+  0% { transform: translate(-50%, -50%) rotate(var(--a)) translateY(0) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(.2); opacity: 0; }
+}
+
+/* Santa character */
+.wish__character {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 1rem;
+  transform-origin: 50% 100%;
+}
+
+.santa {
+  width: 10.5rem;
+  height: auto;
+  overflow: visible;
+}
+
+.santa__arm { transform-box: view-box; }
+.santa__arm--l { transform-origin: 63px 111px; }
+.santa__arm--r { transform-origin: 157px 111px; }
+.santa__hat { transform-box: view-box; transform-origin: 110px 50px; }
+
+/* Wave */
+.wish__stage[data-anim="wave"] .wish__character { animation: wish-bob 1.3s ease-in-out infinite; }
+.wish__stage[data-anim="wave"] .santa__arm--r { animation: santa-wave .55s ease-in-out infinite alternate; }
+.wish__stage[data-anim="wave"] .santa__hat { animation: hat-tilt 1.3s ease-in-out infinite; }
+
+@keyframes wish-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes santa-wave {
+  from { transform: rotate(-118deg); }
+  to { transform: rotate(-162deg); }
+}
+
+@keyframes hat-tilt {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(-4deg); }
+}
+
+/* Dance */
+.wish__stage[data-anim="dance"] .wish__character { animation: dance-sway .55s ease-in-out infinite alternate; }
+.wish__stage[data-anim="dance"] .santa__arm--l { animation: dance-arm-l .55s ease-in-out infinite alternate; }
+.wish__stage[data-anim="dance"] .santa__arm--r { animation: dance-arm-r .55s ease-in-out infinite alternate; }
+.wish__stage[data-anim="dance"] .santa__hat { animation: hat-tilt .55s ease-in-out infinite alternate; }
+
+@keyframes dance-sway {
+  from { transform: translateY(0) rotate(-8deg); }
+  to { transform: translateY(-8px) rotate(8deg); }
+}
+
+@keyframes dance-arm-l {
+  from { transform: rotate(118deg); }
+  to { transform: rotate(162deg); }
+}
+
+@keyframes dance-arm-r {
+  from { transform: rotate(-118deg); }
+  to { transform: rotate(-162deg); }
+}
+
+/* Jump */
+.wish__stage[data-anim="jump"] .wish__character { animation: santa-jump .9s cubic-bezier(.3, 0, .4, 1) infinite; }
+.wish__stage[data-anim="jump"] .santa__arm--l { transform: rotate(150deg); }
+.wish__stage[data-anim="jump"] .santa__arm--r { transform: rotate(-150deg); }
+.wish__stage[data-anim="jump"] .santa__hat { animation: hat-bounce .9s ease-in-out infinite; }
+
+@keyframes santa-jump {
+  0% { transform: translateY(0) scale(1); }
+  18% { transform: translateY(5px) scale(1.08, .86); }
+  48% { transform: translateY(-78px) scale(.97, 1.05); }
+  72% { transform: translateY(0) scale(1.08, .88); }
+  86% { transform: translateY(0) scale(.98, 1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes hat-bounce {
+  0%, 100% { transform: rotate(0); }
+  48% { transform: rotate(7deg); }
+}
+
+/* Fly */
+.wish__stage[data-anim="fly"] .wish__character { animation: santa-fly 2s ease-in-out infinite; }
+.wish__stage[data-anim="fly"] .santa__arm--l { animation: fly-arm-l 2s ease-in-out infinite; }
+.wish__stage[data-anim="fly"] .santa__arm--r { animation: fly-arm-r 2s ease-in-out infinite; }
+.wish__stage[data-anim="fly"] .santa__hat { animation: fly-hat .5s ease-in-out infinite alternate; }
+
+@keyframes santa-fly {
+  0%, 100% { transform: translateY(-6px) rotate(-10deg); }
+  50% { transform: translateY(-48px) rotate(9deg); }
+}
+
+@keyframes fly-arm-l {
+  0%, 100% { transform: rotate(88deg); }
+  50% { transform: rotate(104deg); }
+}
+
+@keyframes fly-arm-r {
+  0%, 100% { transform: rotate(-88deg); }
+  50% { transform: rotate(-104deg); }
+}
+
+@keyframes fly-hat {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(5deg); }
+}
+
+/* Spin */
+.wish__stage[data-anim="spin"] .wish__character {
+  transform-origin: 50% 50%;
+  animation: santa-spin 1.4s cubic-bezier(.5, 0, .5, 1) infinite;
+}
+.wish__stage[data-anim="spin"] .santa__arm--l { animation: fly-arm-l 1.4s ease-in-out infinite; }
+.wish__stage[data-anim="spin"] .santa__arm--r { animation: fly-arm-r 1.4s ease-in-out infinite; }
+
+@keyframes santa-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.08); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Ultra Power */
+.wish__stage[data-anim="ultra"] .wish__character { animation: ultra-rise 1.2s ease-in-out infinite; }
+.wish__stage[data-anim="ultra"] .santa { animation: ultra-glow .45s ease-in-out infinite alternate; }
+.wish__stage[data-anim="ultra"] .santa__arm--l { animation: ultra-arm-l .3s ease-in-out infinite alternate; }
+.wish__stage[data-anim="ultra"] .santa__arm--r { animation: ultra-arm-r .3s ease-in-out infinite alternate; }
+.wish__stage[data-anim="ultra"] .santa__hat { animation: ultra-hat .3s ease-in-out infinite alternate; }
+.wish__stage[data-anim="ultra"] .wish__aura { opacity: 1; animation: aura-spin 7s linear infinite, aura-pulse 1.2s ease-in-out infinite; }
+.wish__stage[data-anim="ultra"] .wish__star { opacity: 1; animation: star-blaze .45s ease-in-out infinite alternate; }
+.wish__stage[data-anim="ultra"]::before { animation: stage-glow .6s ease-in-out infinite alternate; }
+.wish__stage[data-anim="ultra"]::after { animation: ultra-flash .9s ease-out both; }
+
+@keyframes ultra-rise {
+  0%, 100% { transform: translateY(-14px) scale(1.06) rotate(-4deg); }
+  25% { transform: translateY(-30px) scale(1.14) rotate(5deg); }
+  50% { transform: translateY(-18px) scale(1.1) rotate(-5deg); }
+  75% { transform: translateY(-34px) scale(1.16) rotate(4deg); }
+}
+
+@keyframes ultra-glow {
+  from { filter: drop-shadow(0 0 8px hsl(45, 100%, 65%)) drop-shadow(0 0 20px hsl(20, 100%, 55%)); }
+  to { filter: drop-shadow(0 0 18px hsl(45, 100%, 80%)) drop-shadow(0 0 44px hsl(45, 100%, 55%)); }
+}
+
+@keyframes ultra-arm-l {
+  from { transform: rotate(136deg); }
+  to { transform: rotate(176deg); }
+}
+
+@keyframes ultra-arm-r {
+  from { transform: rotate(-136deg); }
+  to { transform: rotate(-176deg); }
+}
+
+@keyframes ultra-hat {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+
+@keyframes aura-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes aura-pulse {
+  0%, 100% { opacity: .65; }
+  50% { opacity: 1; }
+}
+
+@keyframes star-blaze {
+  from { transform: scale(1.1); color: hsl(45, 100%, 70%); }
+  to { transform: scale(1.8) rotate(20deg); color: hsl(40, 100%, 92%); }
+}
+
+@keyframes stage-glow {
+  from { opacity: .6; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes ultra-flash {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Ultra Power halo on the section */
+.section--wish.is-ultra .section__title {
+  animation: title-glow .5s ease-in-out infinite alternate;
+}
+
+.section--wish.is-ultra .wish__stage {
+  box-shadow: inset 0 0 0 2px hsla(45, 100%, 70%, .6), 0 0 42px hsla(45, 100%, 58%, .55);
+}
+
+@keyframes title-glow {
+  from { text-shadow: 0 0 6px hsla(45, 100%, 65%, .4); }
+  to { text-shadow: 0 0 12px hsl(45, 100%, 65%), 0 0 28px hsl(45, 100%, 55%); }
+}
+
+/* Wish output */
+.wish__power {
+  font-size: .813rem;
+  font-weight: var(--font-semi-bold);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: hsl(45, 100%, 72%);
+  margin-bottom: .5rem;
+}
+
+.section--wish.is-ultra .wish__power {
+  color: hsl(45, 100%, 85%);
+  text-shadow: 0 0 14px hsl(45, 100%, 60%);
+}
+
+.wish__message {
+  font-family: var(--second-font);
+  font-size: 1.5rem;
+  line-height: 1.4;
+  min-height: 4.2rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wish__message.is-new {
+  animation: message-pop .5s ease-out;
+}
+
+@keyframes message-pop {
+  0% { opacity: 0; transform: scale(.8) translateY(10px); }
+  60% { transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Mode buttons */
+.wish__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .625rem;
+}
+
+.wish__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .65rem 1.1rem;
+  border-radius: 3rem;
+  font-size: .875rem;
+  font-weight: var(--font-semi-bold);
+  background-color: hsla(0, 0%, 100%, .1);
+  border: 2px solid hsla(0, 0%, 100%, .25);
+  color: var(--white-color);
+  transition: transform .25s, background-color .25s, color .25s, border-color .25s;
+}
+
+.wish__btn:hover {
+  transform: translateY(-3px);
+  background-color: hsla(0, 0%, 100%, .2);
+}
+
+.wish__btn i {
+  font-size: 1.1rem;
+}
+
+.wish__btn.is-active {
+  background-color: var(--white-color);
+  border-color: var(--white-color);
+  color: var(--first-color);
+}
+
+.wish__btn--ultra {
+  background: linear-gradient(90deg, hsl(45, 100%, 58%), hsl(28, 100%, 55%));
+  border-color: hsl(45, 100%, 70%);
+  color: hsl(1, 80%, 18%);
+  animation: ultra-btn-pulse 1.2s ease-in-out infinite alternate;
+}
+
+.wish__btn--ultra:hover {
+  background: linear-gradient(90deg, hsl(45, 100%, 66%), hsl(28, 100%, 60%));
+}
+
+.wish__btn--ultra.is-active {
+  background: linear-gradient(90deg, hsl(45, 100%, 75%), hsl(28, 100%, 65%));
+  color: hsl(1, 80%, 14%);
+  box-shadow: 0 0 24px hsla(45, 100%, 60%, .8);
+}
+
+@keyframes ultra-btn-pulse {
+  from { box-shadow: 0 0 0 hsla(45, 100%, 60%, 0); }
+  to { box-shadow: 0 0 18px hsla(45, 100%, 60%, .75); }
+}
+
 /*=============== FOOTER ===============*/
 .footer {
   padding: 1.5rem;
@@ -522,11 +922,32 @@ img {
   * {
     transition: none !important;
   }
+
+  .wish__stage *,
+  .wish__stage::before,
+  .wish__stage::after,
+  .wish__btn,
+  .section--wish .section__title {
+    animation: none !important;
+  }
 }
 
 /*=============== BREAKPOINTS ===============*/
 /* For small devices */
 @media screen and (max-width: 340px) {
+  .wish__btn {
+    padding: .55rem .8rem;
+    font-size: .75rem;
+  }
+
+  .santa {
+    width: 9rem;
+  }
+
+  .wish__star--2 {
+    font-size: 2rem;
+  }
+
   .container {
     width: calc(100% - 2rem);
   }
@@ -582,6 +1003,14 @@ img {
 
   .section {
     padding: 7rem 0;
+  }
+
+  .wish__stage {
+    height: 24rem;
+  }
+
+  .santa {
+    width: 12.5rem;
   }
 }
 

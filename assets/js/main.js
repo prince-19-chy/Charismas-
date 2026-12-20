@@ -137,6 +137,162 @@ if (letterBody) {
 const year = document.getElementById('year')
 if (year) year.textContent = new Date().getFullYear()
 
+/*=============== WISH ANIMATIONS ===============*/
+const wishStage = document.getElementById('wish-stage'),
+      wishSection = document.getElementById('wish'),
+      wishMessage = document.getElementById('wish-message'),
+      wishPower = document.getElementById('wish-power-level'),
+      wishBurst = document.getElementById('wish-burst'),
+      wishBtns = document.querySelectorAll('.wish__btn')
+
+const wishes = {
+  wave: {
+    power: '1 / 5',
+    text: 'May your days sparkle like the lights on the tree!'
+  },
+  dance: {
+    power: '2 / 5',
+    text: 'May your home be full of music, laughter and joy!'
+  },
+  jump: {
+    power: '3 / 5',
+    text: 'May every step this year lift you closer to your dreams!'
+  },
+  fly: {
+    power: '4 / 5',
+    text: 'May your wishes take flight and reach the stars!'
+  },
+  spin: {
+    power: '5 / 5',
+    text: 'May the new year turn in your favor and bring you good luck!'
+  },
+  ultra: {
+    power: 'MAX!',
+    text: 'ULTRA WISH! May your heart overflow with love, your home with warmth and your year with magic. Be very happy!'
+  }
+}
+
+const reduceMotionWish = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const sparkColors = ['hsl(45, 100%, 68%)', 'hsl(0, 0%, 100%)', 'hsl(1, 90%, 72%)', 'hsl(190, 90%, 75%)']
+let ultraTimers = []
+
+function burstSparks(count, fromTop) {
+  if (!wishBurst || reduceMotionWish) return
+  for (let i = 0; i < count; i++) {
+    const spark = document.createElement('span')
+    const isStar = i % 4 === 0
+    spark.className = 'wish__spark' + (isStar ? ' wish__spark--star' : '')
+    spark.style.setProperty('--a', Math.random() * 360 + 'deg')
+    spark.style.setProperty('--d', 5 + Math.random() * 9 + 'rem')
+    spark.style.left = 30 + Math.random() * 40 + '%'
+    spark.style.top = (fromTop ? 12 + Math.random() * 25 : 28 + Math.random() * 30) + '%'
+    spark.style.animationDelay = Math.random() * 0.2 + 's'
+    spark.style.animationDuration = 0.8 + Math.random() * 0.6 + 's'
+    if (isStar) {
+      const icon = document.createElement('i')
+      icon.className = 'ri-star-fill'
+      spark.appendChild(icon)
+    } else {
+      spark.style.background = sparkColors[i % sparkColors.length]
+    }
+    wishBurst.appendChild(spark)
+    setTimeout(() => spark.remove(), 1800)
+  }
+}
+
+function startUltraShow() {
+  ultraTimers.forEach(clearTimeout)
+  ultraTimers = []
+  if (!wishSection) return
+  wishSection.classList.add('is-ultra')
+  if (reduceMotionWish) return
+  burstSparks(36, false)
+  ultraTimers.push(setTimeout(() => burstSparks(28, false), 700))
+  ultraTimers.push(setTimeout(() => burstSparks(40, true), 1400))
+  ultraTimers.push(setTimeout(() => burstSparks(28, false), 2300))
+  ultraTimers.push(setTimeout(() => burstSparks(36, true), 3200))
+  ultraTimers.push(setTimeout(() => burstSparks(28, false), 4300))
+}
+
+function stopUltraShow() {
+  ultraTimers.forEach(clearTimeout)
+  ultraTimers = []
+  if (wishSection) wishSection.classList.remove('is-ultra')
+  if (wishBurst) wishBurst.replaceChildren()
+}
+
+function playWish(mode, auto) {
+  if (!wishStage || !wishes[mode]) return
+
+  // A click from the user takes control and stops the automatic show
+  if (!auto) {
+    wishAutoStopped = true
+    clearTimeout(wishAutoTimer)
+  }
+
+  wishBtns.forEach(btn => {
+    const on = btn.dataset.anim === mode
+    btn.classList.toggle('is-active', on)
+    btn.setAttribute('aria-pressed', String(on))
+  })
+
+  // Restart the CSS animation even when the same button is clicked again
+  wishStage.removeAttribute('data-anim')
+  void wishStage.offsetWidth
+  wishStage.setAttribute('data-anim', mode)
+
+  const wish = wishes[mode]
+  wishPower.textContent = wish.power
+  wishMessage.textContent = wish.text
+  wishMessage.classList.remove('is-new')
+  void wishMessage.offsetWidth
+  wishMessage.classList.add('is-new')
+
+  if (mode === 'ultra') {
+    startUltraShow()
+  } else {
+    stopUltraShow()
+    if (mode === 'spin' || mode === 'fly') burstSparks(14, false)
+  }
+}
+
+// Automatic show: Santa tries each move while the section is on screen
+const wishModes = ['wave', 'dance', 'jump', 'fly', 'spin', 'ultra']
+const wishAutoDelay = { wave: 3600, dance: 3600, jump: 3600, fly: 4000, spin: 3600, ultra: 7000 }
+let wishAutoTimer = null
+let wishAutoStopped = false
+
+function scheduleWishAuto(mode) {
+  clearTimeout(wishAutoTimer)
+  wishAutoTimer = setTimeout(() => {
+    if (wishAutoStopped || !wishStage) return
+    const current = wishStage.getAttribute('data-anim')
+    const next = wishModes[(wishModes.indexOf(current) + 1) % wishModes.length]
+    playWish(next, true)
+    scheduleWishAuto(next)
+  }, wishAutoDelay[mode] || 3600)
+}
+
+wishBtns.forEach(btn => {
+  btn.addEventListener('click', () => playWish(btn.dataset.anim))
+})
+
+if (wishSection && wishStage && !reduceMotionWish && 'IntersectionObserver' in window) {
+  const wishObserver = new IntersectionObserver(entries => {
+    if (wishAutoStopped) return
+    if (entries[0].isIntersecting) {
+      // Restart the current move from the start, then keep the show going
+      const current = wishStage.getAttribute('data-anim') || 'wave'
+      playWish(current, true)
+      scheduleWishAuto(current)
+    } else {
+      clearTimeout(wishAutoTimer)
+      stopUltraShow()
+    }
+  }, { threshold: 0.35 })
+  wishObserver.observe(wishSection)
+}
+
 /*=============== GSAP ANIMATION ===============*/
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 

@@ -27,6 +27,7 @@
                <li><a href="#home" class="nav__link active-link">Home</a></li>
                <li><a href="#about" class="nav__link">About</a></li>
                <li><a href="#gifts" class="nav__link">Gifts</a></li>
+               <li><a href="#wish" class="nav__link">Wish</a></li>
                <li><a href="#share" class="nav__link">Share</a></li>
                <li><a href="#contact" class="nav__link">Contact</a></li>
             </ul>
@@ -126,6 +127,93 @@
                   <h3>Warm sweater</h3>
                   <span class="gift__status">Not wrapped</span>
                </button>
+            </div>
+         </div>
+      </section>
+
+      <!--==================== WISH ====================-->
+      <section class="section section--wish" id="wish">
+         <div class="container section__container">
+            <h2 class="section__title">Make a Wish</h2>
+            <p class="section__text">Santa tries each move on his own. Pick a move to take control. Each move makes your Christmas wish stronger.</p>
+
+            <div class="wish__stage" id="wish-stage" data-anim="wave">
+               <div class="wish__stars" aria-hidden="true">
+                  <i class="ri-star-fill wish__star wish__star--1"></i>
+                  <i class="ri-star-fill wish__star wish__star--2"></i>
+                  <i class="ri-star-fill wish__star wish__star--3"></i>
+                  <i class="ri-star-fill wish__star wish__star--4"></i>
+                  <i class="ri-star-fill wish__star wish__star--5"></i>
+                  <i class="ri-magic-line wish__star wish__star--6"></i>
+               </div>
+
+               <div class="wish__aura" aria-hidden="true"></div>
+               <div class="wish__burst" id="wish-burst" aria-hidden="true"></div>
+
+               <div class="wish__character" aria-hidden="true">
+                  <svg class="santa" viewBox="0 0 220 236">
+                     <!-- Legs -->
+                     <g class="santa__leg santa__leg--l">
+                        <rect x="82" y="180" width="18" height="34" rx="9" fill="#2b1b17"/>
+                        <ellipse cx="82" cy="214" rx="17" ry="9" fill="#2b1b17"/>
+                     </g>
+                     <g class="santa__leg santa__leg--r">
+                        <rect x="120" y="180" width="18" height="34" rx="9" fill="#2b1b17"/>
+                        <ellipse cx="138" cy="214" rx="17" ry="9" fill="#2b1b17"/>
+                     </g>
+
+                     <!-- Body -->
+                     <g class="santa__body">
+                        <ellipse cx="110" cy="140" rx="46" ry="52" fill="#e01b1b"/>
+                        <rect x="65" y="146" width="90" height="12" rx="4" fill="#2b1b17"/>
+                        <rect x="101" y="142" width="18" height="20" rx="4" fill="#f7c948"/>
+                        <rect x="106" y="147" width="8" height="10" rx="2" fill="#2b1b17"/>
+                        <circle cx="110" cy="112" r="7" fill="#f7c948"/>
+                     </g>
+
+                     <!-- Arms -->
+                     <g class="santa__arm santa__arm--l">
+                        <rect x="53" y="110" width="20" height="52" rx="10" fill="#e01b1b"/>
+                        <circle cx="63" cy="162" r="10" fill="#ffffff"/>
+                     </g>
+                     <g class="santa__arm santa__arm--r">
+                        <rect x="147" y="110" width="20" height="52" rx="10" fill="#e01b1b"/>
+                        <circle cx="157" cy="162" r="10" fill="#ffffff"/>
+                     </g>
+
+                     <!-- Head -->
+                     <g class="santa__head">
+                        <circle cx="110" cy="74" r="30" fill="#ffd9b3"/>
+                        <ellipse cx="110" cy="100" rx="34" ry="26" fill="#ffffff"/>
+                        <ellipse cx="98" cy="85" rx="12" ry="7" fill="#ffffff" transform="rotate(10 98 85)"/>
+                        <ellipse cx="122" cy="85" rx="12" ry="7" fill="#ffffff" transform="rotate(-10 122 85)"/>
+                        <circle cx="99" cy="68" r="3.5" fill="#2b1b17"/>
+                        <circle cx="121" cy="68" r="3.5" fill="#2b1b17"/>
+                        <circle cx="110" cy="79" r="6.5" fill="#e8746a"/>
+                        <circle cx="90" cy="80" r="5" fill="#ffb0a3" opacity=".8"/>
+                        <circle cx="130" cy="80" r="5" fill="#ffb0a3" opacity=".8"/>
+                     </g>
+
+                     <!-- Hat -->
+                     <g class="santa__hat">
+                        <path d="M80 46 C 88 18, 110 4, 140 10 C 132 22, 130 34, 140 46 Z" fill="#e01b1b"/>
+                        <rect x="76" y="42" width="68" height="18" rx="9" fill="#ffffff"/>
+                        <circle cx="142" cy="12" r="10" fill="#ffffff"/>
+                     </g>
+                  </svg>
+               </div>
+            </div>
+
+            <p class="wish__power" id="wish-power">Wish power: <span id="wish-power-level">1 / 5</span></p>
+            <p class="wish__message" id="wish-message" aria-live="polite">May your days sparkle like the lights on the tree!</p>
+
+            <div class="wish__controls" role="group" aria-label="Choose a Santa animation">
+               <button class="wish__btn is-active" type="button" data-anim="wave" aria-pressed="true"><i class="ri-hand-heart-line"></i> Wave</button>
+               <button class="wish__btn" type="button" data-anim="dance" aria-pressed="false"><i class="ri-music-2-line"></i> Dance</button>
+               <button class="wish__btn" type="button" data-anim="jump" aria-pressed="false"><i class="ri-arrow-up-double-line"></i> Jump</button>
+               <button class="wish__btn" type="button" data-anim="fly" aria-pressed="false"><i class="ri-rocket-2-line"></i> Fly</button>
+               <button class="wish__btn" type="button" data-anim="spin" aria-pressed="false"><i class="ri-refresh-line"></i> Spin</button>
+               <button class="wish__btn wish__btn--ultra" type="button" data-anim="ultra" aria-pressed="false"><i class="ri-flashlight-fill"></i> Ultra Power</button>
             </div>
          </div>
       </section>
