@@ -3,7 +3,23 @@
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <meta name="description" content="An animated, responsive Christmas website with flying sleigh, drifting clouds and falling snow.">
+   <meta name="description" content="A cozy animated Christmas website with a flying sleigh, falling snow, a wish from Santa and a personal wish to share with someone you love.">
+   <meta name="theme-color" content="#6a0807">
+
+   <!--=============== SHARE CARD ===============-->
+   <meta property="og:type" content="website">
+   <meta property="og:site_name" content="Christmas Wish">
+   <meta property="og:title" id="og-title" content="A Christmas Wish for You">
+   <meta property="og:description" id="og-description" content="Open your Christmas wish, pick a Santa move and send the magic to someone you love.">
+   <meta property="og:url" id="og-url" content="https://charismas.vercel.app/">
+   <meta property="og:image" content="https://charismas.vercel.app/assets/img/og-share.png">
+   <meta property="og:image:width" content="1392">
+   <meta property="og:image:height" content="752">
+   <meta property="og:image:alt" content="Santa waving from his sleigh over a snowy Christmas village with a glowing tree">
+   <meta name="twitter:card" content="summary_large_image">
+   <meta name="twitter:title" id="twitter-title" content="A Christmas Wish for You">
+   <meta name="twitter:description" id="twitter-description" content="Open your Christmas wish, pick a Santa move and send the magic to someone you love.">
+   <meta name="twitter:image" content="https://charismas.vercel.app/assets/img/og-share.png">
 
    <!--=============== FAVICON ===============-->
    <link rel="shortcut icon" href="assets/img/favicon.png" type="image/png">
@@ -12,9 +28,9 @@
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.css">
 
    <!--=============== CSS ===============-->
-   <link rel="stylesheet" href="assets/css/styles.css">
+   <link rel="stylesheet" href="assets/css/styles.css?v=2">
 
-   <title>Responsive christmas website - Bedimcode</title>
+   <title>A Christmas Wish for You</title>
 </head>
 <body>
    <!--==================== HEADER ====================-->
@@ -38,10 +54,17 @@
             </button>
          </div>
 
-         <!-- Toggle button -->
-         <button class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">
-            <i class="ri-menu-line"></i>
-         </button>
+         <div class="nav__actions">
+            <!-- Sound button (off by default) -->
+            <button class="nav__sound" id="sound-toggle" type="button" aria-label="Turn sound on" aria-pressed="false">
+               <i class="ri-volume-mute-line" aria-hidden="true"></i>
+            </button>
+
+            <!-- Toggle button -->
+            <button class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-controls="nav-menu" aria-expanded="false">
+               <i class="ri-menu-line"></i>
+            </button>
+         </div>
       </nav>
    </header>
 
@@ -92,6 +115,17 @@
                trees sparkle, and for one night the sleigh crosses the sky
                carrying joy to every corner of the world.
             </p>
+
+            <div class="countdown" id="countdown">
+               <p class="countdown__label" id="countdown-label">Christmas arrives in</p>
+               <div class="countdown__grid" id="countdown-grid">
+                  <div class="countdown__item"><span class="countdown__num" id="cd-days">00</span><span class="countdown__unit">Days</span></div>
+                  <div class="countdown__item"><span class="countdown__num" id="cd-hours">00</span><span class="countdown__unit">Hours</span></div>
+                  <div class="countdown__item"><span class="countdown__num" id="cd-minutes">00</span><span class="countdown__unit">Minutes</span></div>
+                  <div class="countdown__item"><span class="countdown__num" id="cd-seconds">00</span><span class="countdown__unit">Seconds</span></div>
+               </div>
+               <p class="countdown__note" id="countdown-note" hidden>Wishing you a day full of joy!</p>
+            </div>
             <ul class="about__facts">
                <li class="about__fact"><i class="ri-gift-2-line"></i><span>Gifts</span></li>
                <li class="about__fact"><i class="ri-snowy-line"></i><span>Snow</span></li>
@@ -137,6 +171,10 @@
             <h2 class="section__title">Make a Wish</h2>
             <p class="section__text">Santa tries each move on his own. Pick a move to take control. Each move makes your Christmas wish stronger.</p>
 
+            <label class="wish__name-label" for="wish-to">Who is this wish for?</label>
+            <input class="wish__name-input" id="wish-to" name="to" type="text" maxlength="24" placeholder="Add a name (optional)" autocomplete="off">
+            <p class="wish__for" id="wish-for" hidden>A wish for <span id="wish-for-name"></span></p>
+
             <div class="wish__stage" id="wish-stage" data-anim="wave">
                <div class="wish__stars" aria-hidden="true">
                   <i class="ri-star-fill wish__star wish__star--1"></i>
@@ -150,8 +188,8 @@
                <div class="wish__aura" aria-hidden="true"></div>
                <div class="wish__burst" id="wish-burst" aria-hidden="true"></div>
 
-               <div class="wish__character" aria-hidden="true">
-                  <svg class="santa" viewBox="0 0 220 236">
+               <button class="wish__character" id="wish-santa" type="button" aria-label="Tap Santa to charge the Ultra Power surprise">
+                  <svg class="santa" viewBox="0 0 220 236" aria-hidden="true" focusable="false">
                      <!-- Legs -->
                      <g class="santa__leg santa__leg--l">
                         <rect x="82" y="180" width="18" height="34" rx="9" fill="#2b1b17"/>
@@ -201,6 +239,13 @@
                         <circle cx="142" cy="12" r="10" fill="#ffffff"/>
                      </g>
                   </svg>
+               </button>
+            </div>
+
+            <div class="wish__charge">
+               <p class="wish__charge-label" id="wish-charge-label">Tap Santa 5 times to charge a surprise!</p>
+               <div class="wish__charge-meter" id="wish-charge-meter" role="progressbar" aria-labelledby="wish-charge-label" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+                  <span class="wish__charge-fill" id="wish-charge-fill"></span>
                </div>
             </div>
 
@@ -214,6 +259,15 @@
                <button class="wish__btn" type="button" data-anim="fly" aria-pressed="false"><i class="ri-rocket-2-line"></i> Fly</button>
                <button class="wish__btn" type="button" data-anim="spin" aria-pressed="false"><i class="ri-refresh-line"></i> Spin</button>
                <button class="wish__btn wish__btn--ultra" type="button" data-anim="ultra" aria-pressed="false"><i class="ri-flashlight-fill"></i> Ultra Power</button>
+            </div>
+
+            <div class="wish__send">
+               <p class="wish__send-title"><i class="ri-send-plane-line" aria-hidden="true"></i> Send this wish to someone</p>
+               <div class="wish__send-buttons">
+                  <a class="wish__send-btn wish__send-btn--wa" id="wish-wa" href="#" target="_blank" rel="noopener"><i class="ri-whatsapp-line" aria-hidden="true"></i> WhatsApp</a>
+                  <a class="wish__send-btn" id="wish-email" href="#"><i class="ri-mail-send-line" aria-hidden="true"></i> Email</a>
+                  <button class="wish__send-btn" id="wish-copy" type="button"><i class="ri-links-line" aria-hidden="true"></i> <span>Copy link</span></button>
+               </div>
             </div>
          </div>
       </section>
@@ -256,13 +310,19 @@
       <p>&copy; <span id="year">2026</span> Christmas &middot; Happy holidays!</p>
    </footer>
 
+   <!--=============== VERCEL WEB ANALYTICS ===============-->
+   <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+   </script>
+   <script defer src="/_vercel/insights/script.js"></script>
+
    <!--=============== GSAP JS ===============-->
    <script src="assets/js/gsap.min.js"></script>
 
    <!--=============== SNOW JS ===============-->
-   <script src="assets/js/snow.js"></script>
+   <script src="assets/js/snow.js?v=2"></script>
 
    <!--=============== MAIN JS ===============-->
-   <script src="assets/js/main.js"></script>
+   <script src="assets/js/main.js?v=2"></script>
 </body>
 </html>

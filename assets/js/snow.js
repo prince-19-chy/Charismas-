@@ -5,20 +5,23 @@
 
   const ctx = canvas.getContext('2d')
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  let flakes = [], width = 0, height = 0, running = false, rafId = 0
+  let flakes = [], width = 0, height = 0, running = false, rafId = 0, onScreen = true
 
   const color = () => getComputedStyle(canvas).color || '#fff'
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
     width = canvas.clientWidth
     height = canvas.clientHeight
+    // Phone screens get a lower pixel ratio and fewer flakes to save power
+    const small = width < 576 || (width < 900 && height < 500)
+    const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2)
     canvas.width = width * dpr
     canvas.height = height * dpr
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
     // Flake count scales with screen area
-    const count = Math.round(Math.min(160, Math.max(40, (width * height) / 9000)))
+    const raw = Math.round((width * height) / (small ? 14000 : 9000))
+    const count = Math.round(Math.min(small ? 70 : 160, Math.max(small ? 24 : 40, raw)))
     flakes = Array.from({ length: count }, () => makeFlake(true))
   }
 
@@ -61,7 +64,7 @@
   }
 
   function start() {
-    if (running || reduceMotion) return
+    if (running || reduceMotion || document.hidden || !onScreen) return
     running = true
     loop()
   }
@@ -79,12 +82,17 @@
     return
   }
 
-  // Only animate while the hero is on screen
+  // Only animate while the hero is on screen and the tab is visible
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => {
-      entries[0].isIntersecting ? start() : stop()
+      onScreen = entries[0].isIntersecting
+      onScreen ? start() : stop()
     }).observe(canvas)
   } else {
     start()
   }
+
+  document.addEventListener('visibilitychange', () => {
+    document.hidden ? stop() : start()
+  })
 })()
