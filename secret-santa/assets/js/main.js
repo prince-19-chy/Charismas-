@@ -422,7 +422,7 @@ function showShot (index) {
   lbImg.alt = shot.alt
   if (lbCaption) lbCaption.textContent = shot.caption
   if (lbCount) lbCount.textContent = (lbIndex + 1) + ' / ' + shots.length
-  ;[1, -1].forEach(step => {
+  ;[1].forEach(step => {
     const neighbour = shots[(lbIndex + step + shots.length) % shots.length]
     const preload = new Image()
     preload.src = neighbour.full
