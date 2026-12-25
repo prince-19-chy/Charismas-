@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 720" width="540" height="720" role="img" aria-label="Photo placeholder: rocky hillside">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8ee"/>
+      <stop offset=".55" stop-color="#fbe8d3"/>
+      <stop offset="1" stop-color="#f6d9b8"/>
+    </linearGradient>
+    <clipPath id="scene2"><circle cx="270" cy="312" r="150"/></clipPath>
+  </defs>
+
+  <!-- paper background -->
+  <rect width="540" height="720" fill="url(#bg2)"/>
+  <circle cx="270" cy="312" r="176" fill="#ffffff" opacity=".35"/>
+  <rect x="26" y="26" width="488" height="668" rx="30" fill="none" stroke="#d99a6c" stroke-opacity=".55" stroke-width="3" stroke-dasharray="4 13" stroke-linecap="round"/>
+
+  <!-- top label -->
+  <rect x="206" y="54" width="128" height="32" rx="16" fill="#c62828"/>
+  <text x="270" y="75" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="13" font-weight="700" letter-spacing="3.5" fill="#fff8ee">PHOTO</text>
+
+  <!-- sparkles -->
+  <path d="M0 -12 Q 3.4 -3.4 12 0 Q 3.4 3.4 0 12 Q -3.4 3.4 -12 0 Q -3.4 -3.4 0 -12 Z" transform="translate(108 148)" fill="#c62828" opacity="0.55"/>
+  <path d="M0 -9 Q 2.5 -2.5 9 0 Q 2.5 2.5 0 9 Q -2.5 2.5 -9 0 Q -2.5 -2.5 0 -9 Z" transform="translate(438 160)" fill="#f2b33d" opacity="0.9"/>
+  <path d="M0 -8 Q 2.2 -2.2 8 0 Q 2.2 2.2 0 8 Q -2.2 2.2 -8 0 Q -2.2 -2.2 0 -8 Z" transform="translate(92 420)" fill="#f2b33d" opacity="0.85"/>
+  <path d="M0 -12 Q 3.4 -3.4 12 0 Q 3.4 3.4 0 12 Q -3.4 3.4 -12 0 Q -3.4 -3.4 0 -12 Z" transform="translate(448 404)" fill="#c62828" opacity="0.45"/>
+
+  <!-- framing rings -->
+  <circle cx="270" cy="312" r="164" fill="none" stroke="#e7c7a3" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/>
+  <circle cx="270" cy="312" r="150" fill="#fdf1e2"/>
+
+  <!-- scene -->
+  <g clip-path="url(#scene2)">
+      
+      <circle cx="342" cy="214" r="24" fill="#f7c948"/>
+      <path d="M118 452 L232 252 L336 452 Z" fill="#e2a57d"/>
+      <path d="M232 252 L256 293 L242 286 L229 300 L216 286 L206 291 Z" fill="#fff8ee"/>
+      <path d="M246 462 L332 316 L424 462 Z" fill="#c98a55"/>
+      <path d="M332 316 L352 350 L339 343 L327 356 L317 344 L308 349 Z" fill="#fff8ee"/>
+      <path d="M96 470 Q 270 418 444 470 L444 510 L96 510 Z" fill="#d9b08c"/>
+    
+  </g>
+  <circle cx="270" cy="312" r="150" fill="none" stroke="#c98a55" stroke-width="4"/>
+
+  <!-- camera badge -->
+  <circle cx="270" cy="464" r="27" fill="#c62828" stroke="#fff8ee" stroke-width="4"/>
+  <rect x="255" y="455" width="30" height="21" rx="5" fill="#fff8ee"/>
+  <rect x="264" y="450" width="12" height="8" rx="3" fill="#fff8ee"/>
+  <circle cx="270" cy="465.5" r="6.5" fill="#c62828"/>
+  <circle cx="270" cy="465.5" r="2.6" fill="#fff8ee"/>
+
+  <!-- text -->
+  <text x="270" y="566" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'DejaVu Serif', serif" font-style="italic" font-weight="600" font-size="40" fill="#5a2a20">Your photo here</text>
+  <text x="270" y="602" text-anchor="middle" font-family="'Trebuchet MS', Verdana, sans-serif" font-size="15" font-weight="700" letter-spacing="3.5" fill="#a4685a">MOMENT 02 &#183; PORTRAIT 3:4</text>
+
+  <!-- bottom accents -->
+  <circle cx="120" cy="652" r="5" fill="#c62828" opacity=".5"/>
+  <circle cx="140" cy="652" r="3.5" fill="#f7c948"/>
+  <circle cx="156" cy="652" r="3" fill="#2e7d5b" opacity=".7"/>
+  <circle cx="420" cy="652" r="5" fill="#c62828" opacity=".5"/>
+  <circle cx="400" cy="652" r="3.5" fill="#f7c948"/>
+  <circle cx="384" cy="652" r="3" fill="#2e7d5b" opacity=".7"/>
+</svg>
